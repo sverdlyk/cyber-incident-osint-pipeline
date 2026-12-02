@@ -491,8 +491,8 @@ class Analyzer:
         ipso = bool(h["info_ops"] and (core or h["tech"] or (sectors and h["impacts"])))
         gate = core or ipso or bool(leak)
 
-        # Скоринг S = 100 · Σ w_i · x_i, де w_i — ваги за Сааті (Σ w_i = 1), x_i ∈ [0, 1];
-        # для шуму x = 1 − (частка шумових збігів). Отже S ∈ [0, 100].
+        # Скоринг
+        
         n_infra = sum(len(v) for v in sectors.values()) + len(infra_generic)
         x = {n: min(len(h[n]), self.CAP) / self.CAP for n in self.cats}
         x["infra"] = min(n_infra, self.CAP) / self.CAP
